@@ -19,13 +19,13 @@ class MyApp extends StatelessWidget {
           itemCount: items.length,
           itemBuilder: (context, index) {
             return ListTile(
-              title: Text(items[index]),
+              title: Text('${items[index]}'),
+              // When the child is tapped, show a snackbar.
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => MyDetails(items[index]),
-                  ),
+                      builder: (context) => MyDetails(items[index])),
                 );
               },
             );
@@ -38,21 +38,18 @@ class MyApp extends StatelessWidget {
 
 class MyDetails extends StatelessWidget {
   final String month;
-
-  const MyDetails(this.month, {super.key});
+  MyDetails(this.month);
 
   @override
   Widget build(BuildContext context) {
+    final title = 'Details Page';
+
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Details Page'),
-      ),
-      body: Center(
-        child: Text(
-          'You selected $month',
-          style: const TextStyle(fontSize: 24),
+        appBar: AppBar(
+          title: Text(title),
         ),
-      ),
-    );
+        body: Center(
+          child: Text('You selected $month'),
+        ));
   }
 }
