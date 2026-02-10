@@ -75,9 +75,7 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
             // 👉 เพิ่มปุ่มตรงนี้
             ElevatedButton(
-              onPressed: () {
-                print("click me");
-              },
+              onPressed: _incrementCounter,
               child: const Text("Click me"),
             ),
           ],
